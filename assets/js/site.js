@@ -12,6 +12,13 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
   const SITE_ID = 'sxd25-黄沁怡';
   const MY_EMAIL = '1336958966@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+  // Backup mailbox delivery. FormSubmit occasionally takes 30-60s or returns
+  // no response at all; sendm8 gets a second chance after a short timeout.
+  const EMAIL_BACKUP_ENDPOINT = 'https://sendm8.com/f/' + MY_EMAIL;
+  const EMAIL_PRIMARY_TIMEOUT_MS = 4500;
+  const EMAIL_BACKUP_TIMEOUT_MS = 12000;
+  const CLASS_RELAY_TIMEOUT_MS = 9000;
+  const CLASS_DIRECT_TIMEOUT_MS = 7000;
   // workers.dev is DNS-blocked on many mainland-China networks. The class
   // endpoint is still tried first; only if that request cannot be reached we
   // fall back to this CORS relay, which forwards the exact same JSON payload.
@@ -237,6 +244,65 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
   */
   const inquiryForm = document.getElementById('inquiry-form');
   if (inquiryForm) {
+    async function fetchWithTimeout(url, options, ms) {
+      const controller = new AbortController();
+      const timer = setTimeout(function () { controller.abort(); }, ms);
+      try {
+        return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function submitInquiryEmail(payload) {
+      const subject = '网站询盘 · ' + payload.name;
+      try {
+        const res = await fetchWithTimeout(
+          'https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL),
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              name: payload.name,
+              email: payload.email,
+              company: payload.company,
+              message: payload.message,
+              _subject: subject
+            })
+          },
+          EMAIL_PRIMARY_TIMEOUT_MS
+        );
+        let json = null;
+        try { json = await res.json(); } catch (error) { /* non-JSON error page */ }
+        if (res.ok && json && String(json.success) === 'true') return { ok: true, via: 'formsubmit' };
+      } catch (error) { /* timeout or network failure: try the backup */ }
+
+      // sendm8 fallback: URL-encoded form fields are a CORS-simple request
+      // (no preflight). Its JSON response uses ok:true and may carry a
+      // "pending":"confirmation" flag until the mailbox owner clicks once.
+      try {
+        const params = new URLSearchParams();
+        params.set('name', payload.name);
+        params.set('email', payload.email);
+        params.set('company', payload.company);
+        params.set('message', payload.message);
+        params.set('_subject', subject);
+        params.set('_site', 'qinioo913.github.io');
+        params.set('_gotcha', payload._honey || '');
+        const res = await fetchWithTimeout(EMAIL_BACKUP_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: params
+        }, EMAIL_BACKUP_TIMEOUT_MS);
+        let json = null;
+        try { json = await res.json(); } catch (error) { /* non-JSON error page */ }
+        if (res.ok && json && json.ok === true) {
+          return { ok: true, via: 'sendm8', pending: json.pending || null };
+        }
+      } catch (error) { /* both mailbox paths failed; the class system may still succeed */ }
+      return { ok: false };
+    }
+
     async function submitClassInquiry(payload) {
       const requestOptions = {
         method: 'POST',
@@ -263,10 +329,10 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
         const relayOptions = Object.assign({}, requestOptions, {
           headers: { 'Content-Type': 'text/plain', 'Accept': 'application/json' }
         });
-        const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, relayOptions);
+        const relayed = await fetchWithTimeout(CLASS_RELAY_PREFIX + ENDPOINT, relayOptions, CLASS_RELAY_TIMEOUT_MS);
         if (relayed.ok) return await relayed.json();
       } catch (error) { /* fall through to the endpoint from the document */ }
-      const direct = await fetch(ENDPOINT, requestOptions);
+      const direct = await fetchWithTimeout(ENDPOINT, requestOptions, CLASS_DIRECT_TIMEOUT_MS);
       return direct.json();
     }
 
@@ -285,25 +351,20 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
       btn.disabled = true;
       st.textContent = 'Sending...';
 
-      /* 1) send a copy to the QQ mailbox through FormSubmit AJAX */
-      const p1 = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(MY_EMAIL), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          company: payload.company,
-          message: payload.message,
-          _subject: '网站询盘 · ' + payload.name
-        })
-      }).catch(function () { return null; });
+      /* 1) send a copy to the QQ mailbox: FormSubmit first, then sendm8 */
+      const p1 = submitInquiryEmail(payload);
 
       /* 2) submit to the class unified inquiry system */
       const p2 = submitClassInquiry(payload);
 
       Promise.all([p1, p2]).then(function (res) {
+        const email = res[0];
         const j = res[1];
         if (j && j.success) {
+          // The class system is the source of truth for receipt. Keep this
+          // exact success text for the sxd25 checklist even if the mailbox
+          // copy fell through to the backup provider.
+          window.__lastInquiryEmail = email;
           st.textContent = 'Thank you — your inquiry has been received.';
           e.target.reset();
         } else {
