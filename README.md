@@ -4,4 +4,4 @@
 - Routes: `/`, `/products/`, `/about/`, `/contact/` (plus `?lang=es` / `?lang=zh`)
 - Static multi-page site, no build step required at runtime.
 - Source template: `src/app.js`; build with `python build_site.py` from the workspace root.
-- Inquiry details are prepared in the browser; the visitor sends them through their own email app to the address shown on the contact page. No inquiry data is sent automatically.
+- Inquiry form (sxd25 integration): submissions are POSTed to FormSubmit AJAX for the site owner's QQ mailbox and to the class unified inquiry system (source `sxd25-黄沁怡`). The first FormSubmit submission requires the mailbox owner to click the activation link sent by FormSubmit.

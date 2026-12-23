@@ -112,7 +112,7 @@
 </div>
 <div class="contact-fact">
 <span class="cf-label" data-i18n="contact.fact3.label">Email</span>
-<strong><a class="contact-url" href="mailto:1336958966@qq.com">1336958966@qq.com</a></strong>
+<strong><span class="contact-url">1336958966@qq.com</span></strong>
 </div>
 </div>
 <div class="hero-actions">
@@ -139,53 +139,27 @@
 <li><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg><span data-i18n="inquiry.point3">Pricing and lead time based on process, volume and parts</span></li>
 </ul>
 </div>
-<form action="mailto:1336958966@qq.com" class="rfq-form" enctype="text/plain" id="rfqForm" method="post" novalidate="">
+<form class="rfq-form" id="inquiry-form">
 <div class="rfq-form-head">
-<h3 data-i18n="form.title">Project inquiry summary</h3>
-<p data-i18n="form.intro">Fields marked * are required. Your details are only used to prepare this inquiry — nothing is sent until you choose Send by email.</p>
+<h3 data-i18n="form.title">Send an inquiry</h3>
+<p data-i18n="form.intro">Fields marked * are required. Share your requirement and our team will get back to you.</p>
 </div>
 <div class="field-row">
 <label class="field"><span><span data-i18n="form.name">Your name</span> <b>*</b></span><input autocomplete="name" data-i18n-attr="placeholder:form.placeholder.name" maxlength="40" name="name" placeholder="Alex Morgan" required="" type="text"/></label>
 <label class="field"><span><span data-i18n="form.company">Company / team</span></span><input autocomplete="organization" data-i18n-attr="placeholder:form.placeholder.company" maxlength="80" name="company" placeholder="Optional" type="text"/></label>
 </div>
-<div class="field-row">
 <label class="field"><span><span data-i18n="form.email">Work email</span> <b>*</b></span><input autocomplete="email" data-i18n-attr="placeholder:form.placeholder.email" maxlength="100" name="email" placeholder="alex@company.com" required="" type="email"/></label>
-<label class="field"><span><span data-i18n="form.need">What do you need?</span> <b>*</b></span>
-<select name="need" required="">
-<option data-i18n="need.placeholder" value="">Select a service</option>
-<option data-i18n="need.turnkey" value="turnkey">PCB + PCBA turnkey</option>
-<option data-i18n="need.pcb" value="pcb">PCB fabrication</option>
-<option data-i18n="need.smt" value="smt">SMT assembly</option>
-<option data-i18n="need.through" value="through">Through-hole / box build</option>
-<option data-i18n="need.unsure" value="unsure">Not sure yet</option>
-</select>
-</label>
-</div>
-<div class="field-row">
-<label class="field"><span><span data-i18n="form.qty">Estimated quantity</span></span><input data-i18n-attr="placeholder:form.placeholder.qty" maxlength="60" name="qty" placeholder="e.g. 100 prototypes / 5,000 per month" type="text"/></label>
-<label class="field"><span><span data-i18n="form.delivery">Target timeline</span></span><input data-i18n-attr="placeholder:form.placeholder.delivery" maxlength="60" name="delivery" placeholder="e.g. within 3 weeks" type="text"/></label>
-</div>
-<label class="field"><span><span data-i18n="form.detail">Project notes</span> <b>*</b></span><textarea data-i18n-attr="placeholder:form.placeholder.detail" maxlength="600" name="detail" placeholder="Layers, materials, BOM status, process requirements, or anything else on your mind" required=""></textarea></label>
-<p aria-live="assertive" class="form-error" id="formError" role="alert"></p>
+<label class="field"><span><span data-i18n="form.detail">Your requirement</span> <b>*</b></span><textarea data-i18n-attr="placeholder:form.placeholder.detail" maxlength="2000" name="message" placeholder="Product, quantity, specs, timeline…" required="" rows="5"></textarea></label>
+<input aria-hidden="true" autocomplete="off" name="_honey" style="position:absolute;left:-9999px" tabindex="-1" type="text"/>
 <div class="rfq-actions">
-<button class="btn btn--primary" type="submit"><span data-i18n="form.submit">Create inquiry summary</span>
+<button class="btn btn--primary" type="submit"><span data-i18n="form.submit">Send inquiry</span>
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 </button>
-<span class="form-note" data-i18n="form.note">Your details stay in this browser until you send the email.</span>
+<span class="form-note" data-i18n="form.note">Your inquiry is sent directly to our team.</span>
 </div>
+<p aria-live="polite" class="copy-status" id="inq-status" role="status"></p>
 </form>
-<div class="rfq-result" hidden="" id="rfqResult">
-<h3 data-i18n="result.title">Your inquiry summary is ready.</h3>
-<p data-i18n="result.desc">Your inquiry is ready. Send it to TRACERA by email, or copy the summary to use in your usual channel.</p>
-<pre id="rfqSummary" tabindex="0"></pre>
-<div class="rfq-result-actions"><a class="btn btn--primary" href="mailto:1336958966@qq.com" id="sendEmail"><span data-i18n="result.send">Send by email</span></a>
-<button class="btn btn--ghost" id="copySummary" type="button"><span data-i18n="result.copy">Copy summary</span>
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg>
-</button>
-<button class="btn btn--ghost" data-i18n="result.edit" id="editRfq" type="button">Edit details</button>
-</div><p class="form-note" data-i18n="result.emailHint">This opens your email app with the summary filled in. Attach your Gerber / BOM files before sending.</p>
-<p aria-live="polite" class="copy-status" id="copyStatus" role="status"></p>
-</div>
+
 </div>
 <div class="contact-info-grid">
 <article class="contact-info-card reveal"><span class="ci-num">01</span><h3 data-i18n="contact.info1.title">What to send</h3><p data-i18n="contact.info1.desc">Gerber files, BOM (if ready), layer count, target quantity and timeline. A simple description works if files are not ready.</p></article>
@@ -232,7 +206,7 @@
 <div class="footer-bottom">
 <span data-i18n="footer.rights">© 2026 TRACERA. All rights reserved.</span>
 <div class="footer-meta">
-<a class="footer-domain" href="mailto:1336958966@qq.com">1336958966@qq.com</a>
+<span class="footer-domain">1336958966@qq.com</span>
 <span class="footer-mark" data-i18n="footer.mark">SHENZHEN · FUYONG / SERVING 60+ COUNTRIES &amp; REGIONS</span>
 </div>
 </div>
@@ -240,5 +214,5 @@
 </footer>
 
 
-<script defer="defer" src="/tracera-website/assets/js/site.js?v=07af71edea"></script></body>
+<script defer="defer" src="/tracera-website/assets/js/site.js?v=3f7740660a"></script></body>
 </html>
