@@ -244,20 +244,16 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
           _honey: payload._honey
         })
       };
-      // Prefer the endpoint from the document. Abort a blocked attempt quickly
-      // (workers.dev simply hangs on blocked networks).
+      // On mainland-China networks *.workers.dev is DNS-poisoned and hangs.
+      // Use the already-verified CORS relay FIRST for a fast submission, and
+      // keep the document's direct endpoint as a fallback in case the relay
+      // itself is unavailable.
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(function () { controller.abort(); }, 5000);
-        try {
-          const direct = await fetch(ENDPOINT, Object.assign({ signal: controller.signal }, requestOptions));
-          if (direct.ok) return await direct.json();
-        } finally {
-          clearTimeout(timer);
-        }
-      } catch (error) { /* fall through to the relay */ }
-      const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, requestOptions);
-      return relayed.json();
+        const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, requestOptions);
+        if (relayed.ok) return await relayed.json();
+      } catch (error) { /* fall through to the endpoint from the document */ }
+      const direct = await fetch(ENDPOINT, requestOptions);
+      return direct.json();
     }
 
     inquiryForm.addEventListener('submit', function (e) {
