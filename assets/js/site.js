@@ -249,7 +249,13 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
       // keep the document's direct endpoint as a fallback in case the relay
       // itself is unavailable.
       try {
-        const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, requestOptions);
+        // text/plain is a CORS-safelisted content type: this skips the OPTIONS
+        // preflight round-trip (~1s faster here). The relay still forwards
+        // the exact JSON body and the class endpoint parses it successfully.
+        const relayOptions = Object.assign({}, requestOptions, {
+          headers: { 'Content-Type': 'text/plain', 'Accept': 'application/json' }
+        });
+        const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, relayOptions);
         if (relayed.ok) return await relayed.json();
       } catch (error) { /* fall through to the endpoint from the document */ }
       const direct = await fetch(ENDPOINT, requestOptions);
