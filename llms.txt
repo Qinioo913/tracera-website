@@ -1,0 +1,19 @@
+# TRACERA
+
+> Shenzhen-based electronics manufacturing partner offering turnkey PCB fabrication and PCBA assembly from prototype to volume production. Nine SMT lines, 8 million placements a day, a 45,000 m² campus in Fuyong, Shenzhen, and customers in 60+ countries.
+
+## Core services
+
+- [PCB fabrication](https://qinioo913.github.io/tracera-website/products/): 2-layer to 32-layer boards, HDI, heavy copper, rigid-flex and high-speed designs.
+- [SMT assembly](https://qinioo913.github.io/tracera-website/products/): nine SMT lines placing BGA, QFN and passives down to 01005 with 100% AOI.
+- [Through-hole, coating and box build](https://qinioo913.github.io/tracera-website/products/): wave, selective and hand soldering, conformal coating, potting, cleaning, cable assembly and final box build.
+- [Test and inspection](https://qinioo913.github.io/tracera-website/): 3D SPI, AOI, X-ray, in-circuit and functional testing with full traceability.
+
+## Company
+
+- [About TRACERA](https://qinioo913.github.io/tracera-website/about/): history, 45,000 m² Fuyong campus, 600+ people and quality approach.
+- [Contact](https://qinioo913.github.io/tracera-website/contact/): project inquiry form and email address.
+
+## Quality and standards
+
+Listed on the site: ISO 9001:2015, IATF 16949, UL 796, IPC Class 2 / 3.
