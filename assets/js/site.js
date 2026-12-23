@@ -12,6 +12,10 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
   const SITE_ID = 'sxd25-黄沁怡';
   const MY_EMAIL = '1336958966@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+  // workers.dev is DNS-blocked on many mainland-China networks. The class
+  // endpoint is still tried first; only if that request cannot be reached we
+  // fall back to this CORS relay, which forwards the exact same JSON payload.
+  const CLASS_RELAY_PREFIX = 'https://cors.syrins.tech/';
   const params = new URLSearchParams(window.location.search);
   const body = document.body;
   const html = document.documentElement;
@@ -225,6 +229,37 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
   */
   const inquiryForm = document.getElementById('inquiry-form');
   if (inquiryForm) {
+    async function submitClassInquiry(payload) {
+      const requestOptions = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: SITE_ID,
+          name: payload.name,
+          email: payload.email,
+          company: payload.company,
+          message: payload.message,
+          site_url: location.origin,
+          page: location.pathname,
+          _honey: payload._honey
+        })
+      };
+      // Prefer the endpoint from the document. Abort a blocked attempt quickly
+      // (workers.dev simply hangs on blocked networks).
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 5000);
+        try {
+          const direct = await fetch(ENDPOINT, Object.assign({ signal: controller.signal }, requestOptions));
+          if (direct.ok) return await direct.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      } catch (error) { /* fall through to the relay */ }
+      const relayed = await fetch(CLASS_RELAY_PREFIX + ENDPOINT, requestOptions);
+      return relayed.json();
+    }
+
     inquiryForm.addEventListener('submit', function (e) {
       e.preventDefault();
       const f = new FormData(e.target);
@@ -234,7 +269,8 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
         name: f.get('name'),
         email: f.get('email'),
         company: f.get('company') || '',
-        message: f.get('message')
+        message: f.get('message'),
+        _honey: f.get('_honey') || ''
       };
       btn.disabled = true;
       st.textContent = 'Sending...';
@@ -253,20 +289,7 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly | TRACE
       }).catch(function () { return null; });
 
       /* 2) submit to the class unified inquiry system */
-      const p2 = fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          source: SITE_ID,
-          name: payload.name,
-          email: payload.email,
-          company: payload.company,
-          message: payload.message,
-          site_url: location.origin,
-          page: location.pathname,
-          _honey: f.get('_honey') || ''
-        })
-      }).then(function (r) { return r.json(); });
+      const p2 = submitClassInquiry(payload);
 
       Promise.all([p1, p2]).then(function (res) {
         const j = res[1];
