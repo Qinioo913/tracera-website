@@ -12,11 +12,7 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
   const SITE_ID = 'sxd25-黄沁怡';
   const MY_EMAIL = '1336958966@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
-  // Backup mailbox delivery. FormSubmit occasionally takes 30-60s or returns
-  // no response at all; sendm8 gets a second chance after a short timeout.
-  const EMAIL_BACKUP_ENDPOINT = 'https://sendm8.com/f/' + MY_EMAIL;
   const EMAIL_PRIMARY_TIMEOUT_MS = 4500;
-  const EMAIL_BACKUP_TIMEOUT_MS = 12000;
   const CLASS_RELAY_TIMEOUT_MS = 9000;
   const CLASS_DIRECT_TIMEOUT_MS = 7000;
   // workers.dev is DNS-blocked on many mainland-China networks. The class
@@ -275,31 +271,7 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
         let json = null;
         try { json = await res.json(); } catch (error) { /* non-JSON error page */ }
         if (res.ok && json && String(json.success) === 'true') return { ok: true, via: 'formsubmit' };
-      } catch (error) { /* timeout or network failure: try the backup */ }
-
-      // sendm8 fallback: URL-encoded form fields are a CORS-simple request
-      // (no preflight). Its JSON response uses ok:true and may carry a
-      // "pending":"confirmation" flag until the mailbox owner clicks once.
-      try {
-        const params = new URLSearchParams();
-        params.set('name', payload.name);
-        params.set('email', payload.email);
-        params.set('company', payload.company);
-        params.set('message', payload.message);
-        params.set('_subject', subject);
-        params.set('_site', 'qinioo913.github.io');
-        params.set('_gotcha', payload._honey || '');
-        const res = await fetchWithTimeout(EMAIL_BACKUP_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: params
-        }, EMAIL_BACKUP_TIMEOUT_MS);
-        let json = null;
-        try { json = await res.json(); } catch (error) { /* non-JSON error page */ }
-        if (res.ok && json && json.ok === true) {
-          return { ok: true, via: 'sendm8', pending: json.pending || null };
-        }
-      } catch (error) { /* both mailbox paths failed; the class system may still succeed */ }
+      } catch (error) { /* timeout or network failure: report a delayed email copy */ }
       return { ok: false };
     }
 
@@ -351,7 +323,7 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
       btn.disabled = true;
       st.textContent = 'Sending...';
 
-      /* 1) send a copy to the QQ mailbox: FormSubmit first, then sendm8 */
+      /* 1) send a copy to the QQ mailbox through FormSubmit AJAX only */
       const p1 = submitInquiryEmail(payload);
 
       /* 2) submit to the class unified inquiry system */
@@ -362,10 +334,24 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
         const j = res[1];
         if (j && j.success) {
           // The class system is the source of truth for receipt. Keep this
-          // exact success text for the sxd25 checklist even if the mailbox
-          // copy fell through to the backup provider.
+          // exact success text for the sxd25 checklist. If FormSubmit is
+          // temporarily slow, show one plain-text note in a separate element
+          // so the visitor can still reach the owner's own QQ mailbox.
           window.__lastInquiryEmail = email;
           st.textContent = 'Thank you — your inquiry has been received.';
+          let emailNote = document.getElementById('inq-email-note');
+          if (!email.ok) {
+            if (!emailNote) {
+              emailNote = document.createElement('p');
+              emailNote.id = 'inq-email-note';
+              emailNote.className = 'form-delivery-note';
+              emailNote.setAttribute('role', 'status');
+              st.insertAdjacentElement('afterend', emailNote);
+            }
+            emailNote.textContent = 'The email notification is delayed. Please write directly to 1336958966@qq.com for an immediate reply.';
+          } else if (emailNote) {
+            emailNote.textContent = '';
+          }
           e.target.reset();
         } else {
           st.textContent = (j && j.message) || 'Please fill in name, email and message.';
