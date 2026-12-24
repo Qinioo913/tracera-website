@@ -121,8 +121,9 @@
 <h2>Who receives it</h2>
 <p>We use the following service providers to operate the form. By submitting, you understand that your information may be processed by these providers outside your country, including in the United States.</p>
 <ul>
-<li><strong>FormSubmit</strong> (<a href="https://formsubmit.co/" rel="noopener">formsubmit.co</a>) — sends an email copy of the inquiry to our QQ mailbox.</li>
-<li><strong>Inquiry system endpoint</strong> at <code>inquiry-proxy.cpu152650311.workers.dev</code> and its CORS relay <a href="https://cors.syrins.tech/" rel="noopener">cors.syrins.tech</a> — deliver the payload to our class unified inquiry management system. On some networks the same payload is sent through the relay.</li>
+<li><strong>Our inquiry email service</strong> — a self-hosted HTTPS endpoint (currently reached through a Cloudflare quick tunnel at <code>trycloudflare.com</code>) sends the notification email to our QQ mailbox using QQ SMTP. The request may pass through the CORS relay below. The service does not store inquiry content; its logs keep only a request ID, time, hashed IP address and delivery result for up to four weeks.</li>
+<li><strong>FormSubmit</strong> (<a href="https://formsubmit.co/" rel="noopener">formsubmit.co</a>) — a legacy backup email provider that is tried only if our own email service is unavailable; it would send an email copy to our QQ mailbox.</li>
+<li><strong>Inquiry system endpoint</strong> at <code>inquiry-proxy.cpu152650311.workers.dev</code> and the CORS relay <a href="https://cors.syrins.tech/" rel="noopener">cors.syrins.tech</a> — deliver the payload to our class unified inquiry management system. On some networks the same payload, and the request to our email service, are sent through the relay.</li>
 <li><strong>GitHub Pages</strong> — hosts the static website and may process standard request logs.</li>
 <li>Our email provider and members of our team who need the inquiry to respond, plus the instructor or administrators who operate the class inquiry system for this project.</li>
 </ul>
@@ -181,5 +182,5 @@
 </footer>
 
 
-<script defer="defer" src="/tracera-website/assets/js/site.js?v=03a4ffba3e"></script></body>
+<script defer="defer" src="/tracera-website/assets/js/site.js?v=38e0c39568"></script></body>
 </html>

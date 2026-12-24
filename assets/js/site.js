@@ -12,13 +12,20 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
   const SITE_ID = 'sxd25-黄沁怡';
   const MY_EMAIL = '1336958966@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
-  const EMAIL_PRIMARY_TIMEOUT_MS = 4500;
+  const FORM_SUBMIT_TIMEOUT_MS = 4500;
   const CLASS_RELAY_TIMEOUT_MS = 9000;
   const CLASS_DIRECT_TIMEOUT_MS = 7000;
   // workers.dev is DNS-blocked on many mainland-China networks. The class
   // endpoint is still tried first; only if that request cannot be reached we
   // fall back to this CORS relay, which forwards the exact same JSON payload.
   const CLASS_RELAY_PREFIX = 'https://cors.syrins.tech/';
+  // New self-hosted inquiry mail service (synchronous QQ SMTP, replies in
+  // ~0.6-1.8 s). Its trycloudflare.com hostname is a temporary quick tunnel:
+  // when the tunnel restarts, update this one constant and redeploy.
+  const EMAIL_SERVER_ENDPOINT = 'https://airports-thousands-msgid-podcast.trycloudflare.com/tracera/inquiry-email';
+  const EMAIL_SERVER_RELAY_ENDPOINT = CLASS_RELAY_PREFIX + EMAIL_SERVER_ENDPOINT;
+  const EMAIL_SERVER_RELAY_TIMEOUT_MS = 7000;
+  const EMAIL_SERVER_DIRECT_TIMEOUT_MS = 5000;
   const params = new URLSearchParams(window.location.search);
   const body = document.body;
   const html = document.documentElement;
@@ -250,7 +257,9 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
       }
     }
 
-    async function submitInquiryEmail(payload) {
+    // Legacy mailbox path kept only as a last-resort fallback. FormSubmit was
+    // the sxd25 integration provider but its POST endpoint has been unreliable.
+    async function submitFormSubmitEmail(payload) {
       const subject = '网站询盘 · ' + payload.name;
       try {
         const res = await fetchWithTimeout(
@@ -266,13 +275,50 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
               _subject: subject
             })
           },
-          EMAIL_PRIMARY_TIMEOUT_MS
+          FORM_SUBMIT_TIMEOUT_MS
         );
         let json = null;
         try { json = await res.json(); } catch (error) { /* non-JSON error page */ }
         if (res.ok && json && String(json.success) === 'true') return { ok: true, via: 'formsubmit' };
       } catch (error) { /* timeout or network failure: report a delayed email copy */ }
       return { ok: false };
+    }
+
+    // Primary mailbox path: our own HTTPS JSON endpoint -> synchronous QQ SMTP.
+    // The quick-tunnel hostname is blocked on some mainland networks, so try
+    // the existing reachable CORS relay first; direct endpoint is fallback.
+    // FormSubmit is only tried if both own-server routes fail.
+    async function submitInquiryEmail(payload) {
+      const emailPayload = {
+        name: payload.name,
+        email: payload.email,
+        company: payload.company,
+        message: payload.message,
+        page: window.location.href,
+        source: SITE_ID,
+        _subject: '网站询盘 · ' + payload.name,
+        _honey: payload._honey || ''
+      };
+      async function tryEmailServer(url, timeoutMs) {
+        try {
+          const res = await fetchWithTimeout(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(emailPayload)
+          }, timeoutMs);
+          let json = null;
+          try { json = await res.json(); } catch (error) { /* non-JSON response */ }
+          if (res.ok && json && json.ok === true) return true;
+        } catch (error) { /* relay or direct connection failed; try next route */ }
+        return false;
+      }
+      if (await tryEmailServer(EMAIL_SERVER_RELAY_ENDPOINT, EMAIL_SERVER_RELAY_TIMEOUT_MS)) {
+        return { ok: true, via: 'email-server-relay' };
+      }
+      if (await tryEmailServer(EMAIL_SERVER_ENDPOINT, EMAIL_SERVER_DIRECT_TIMEOUT_MS)) {
+        return { ok: true, via: 'email-server-direct' };
+      }
+      return submitFormSubmitEmail(payload);
     }
 
     async function submitClassInquiry(payload) {
