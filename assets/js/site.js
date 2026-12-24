@@ -303,7 +303,10 @@ window.HX_I18N = {"meta.title":["Turnkey PCB Fabrication & PCBA Assembly, Shenzh
         try {
           const res = await fetchWithTimeout(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            // The endpoint parses this JSON body with either content type.
+            // text/plain is CORS-safelisted, so it skips the OPTIONS preflight
+            // (~2s faster on a fresh page).
+            headers: { 'Content-Type': 'text/plain', 'Accept': 'application/json' },
             body: JSON.stringify(emailPayload)
           }, timeoutMs);
           let json = null;
