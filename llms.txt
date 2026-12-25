@@ -13,6 +13,8 @@
 
 - [About TRACERA](https://qinioo913.github.io/tracera-website/about/): history, 45,000 m² Fuyong campus, 600+ people and quality approach.
 - [Contact](https://qinioo913.github.io/tracera-website/contact/): project inquiry form and email address.
+- [FAQ](https://qinioo913.github.io/tracera-website/faq/): pricing, lead time, prototypes, MOQ, shipping, files and quality checks.
+- [How It Works](https://qinioo913.github.io/tracera-website/how-it-works/): the six steps from inquiry to shipping.
 - [Resources](https://qinioo913.github.io/tracera-website/resources/): buyer guides for RFQ preparation, PCB fabrication vs PCBA, NPI and supplier audits.
 
 ## Quality and standards

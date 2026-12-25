@@ -1,7 +1,7 @@
 # TRACERA — PCB / PCBA Website
 
 - **Live site:** https://qinioo913.github.io/tracera-website/
-- Routes: `/`, `/products/`, `/about/`, `/contact/`; plus `/resources/` (four buyer guides), `/privacy/`, `/terms/`.
+- Routes: `/`, `/products/`, `/about/`, `/contact/`, `/faq/`, `/how-it-works/`; plus `/resources/` (four buyer guides), `/privacy/`, `/terms/`.
 - `?lang=es` / `?lang=zh` are client-side UI translations only. The canonical and sitemap use the four base URLs (audit Option A); no hreflang alternates are published for query-string duplicates.
 - Static multi-page site, no build step required at runtime.
 - Source template: `src/app.js`; build with `python build_site.py` from the workspace root.
