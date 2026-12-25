@@ -1376,6 +1376,7 @@ html[lang="es"] .faq-v2-cat-copy h2 { font-size: clamp(27px, 2.85vw, 39px); lett
 html[lang="es"] .how-v2-hero h1 { font-size: clamp(50px, 6.8vw, 98px); letter-spacing: -.045em; }
 html[lang="zh-CN"] .how-v2-hero h1 { font-size: clamp(52px, 6.6vw, 96px); letter-spacing: -.035em; }
 .how-v2-lede { max-width: 700px; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.82; }
+html[lang="zh-CN"] .how-v2-lede { max-width: 780px; }
 .how-v2-art { display: flex; flex-direction: column; align-items: center; justify-self: end; }
 .how-v2-art-ring {
   position: relative; display: grid; place-items: center; width: 270px; height: 270px; border-radius: 50%;
