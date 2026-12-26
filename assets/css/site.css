@@ -1641,6 +1641,23 @@ html[lang="ja"] .hero h1 {
   font-size: clamp(43px, 4.9vw, 70px); line-height: 1.14; letter-spacing: -.035em;
 }
 
+/* ---------- Quote is now the primary-nav CTA (no duplicate header button) ---------- */
+.desktop-nav a.nav-quote {
+  background: linear-gradient(135deg, #2a55ff, #1848e8); color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(42, 85, 255, .72);
+}
+.desktop-nav a.nav-quote:hover,
+.desktop-nav a.nav-quote.is-active { background: #1e46ee; color: #fff; }
+
+.mobile-menu .mobile-nav-links a.nav-quote {
+  margin-top: 10px; border-bottom: 0; border-radius: 16px;
+  background: linear-gradient(135deg, #2a55ff, #1848e8); color: #fff;
+  box-shadow: 0 14px 28px -17px rgba(42, 85, 255, .72);
+}
+.mobile-menu .mobile-nav-links a.nav-quote span { color: rgba(255, 255, 255, .82); }
+.mobile-menu .mobile-nav-links a.nav-quote:hover { background: #1e46ee; color: #fff; }
+.mobile-menu .mobile-nav-links a.nav-quote.is-active { background: #1e46ee; color: #fff; }
+
 /* =========================================================
    Shipping & Delivery page
    ========================================================= */
