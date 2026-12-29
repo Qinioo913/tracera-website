@@ -16,6 +16,9 @@
 - [Get a Quote](https://qinioo913.github.io/tracera-website/quote/): one-page quote request for fabrication or assembly — quantity, layers, size, thickness, finish, lead time, Gerber status and email.
 - [FAQ](https://qinioo913.github.io/tracera-website/faq/): pricing, lead time, prototypes, MOQ, shipping, files and quality checks.
 - [How It Works](https://qinioo913.github.io/tracera-website/how-it-works/): the six steps from inquiry to shipping.
+- [Industries We Serve](https://qinioo913.github.io/tracera-website/industries/): industrial control, factory automation and robotics, telecom and IoT, sensors and wireless devices.
+- [Industrial Control PCB](https://qinioo913.github.io/tracera-website/industries/industrial-control-pcb/): PLC, servo-drive, VFD and gateway boards; heavy copper, high-Tg materials, wide-temperature reliability, assembly and testing.
+- [Telecom & IoT PCB](https://qinioo913.github.io/tracera-website/industries/telecom-iot-pcb/): 5G, optical-module, gateway and sensor-node boards; HDI, controlled impedance, high-density SMT and test.
 - [Shipping & Delivery](https://qinioo913.github.io/tracera-website/shipping/): packaging, production lead time vs transit, freight calculation, EXW/FOB trade terms and shipment tracking.
 - [Resources](https://qinioo913.github.io/tracera-website/resources/): buyer guides for RFQ preparation, PCB fabrication vs PCBA, NPI and supplier audits.
 
