@@ -1653,14 +1653,6 @@ html[lang="zh-Hant"] .how-v2-lede { max-width: 780px; }
   .desktop-nav a { padding-inline: 7px; }
 }
 
-/* Eleven links need a little more room than the original header breakpoint. */
-@media (max-width: 1239px) {
-  .desktop-nav { display: none; }
-  .menu-toggle { display: inline-flex; }
-  .nav-right { margin-left: auto; }
-  .nav-shell { gap: 14px; }
-}
-
 html[lang="ja"] .hero h1 {
   font-size: clamp(43px, 4.9vw, 70px); line-height: 1.14; letter-spacing: -.035em;
 }
@@ -2275,4 +2267,95 @@ html[lang="ja"] .hero h1 {
   .article-v1-paper { padding: 25px 18px 8px; }
   .article-v1-cta { padding: 28px 20px; }
   .journal-v1-item { padding: 22px 18px 24px; }
+}
+
+/* =========================================================
+   Grouped primary navigation: click-to-open desktop dropdowns
+   and a matching mobile accordion.
+   ========================================================= */
+.desktop-nav .nav-group { position: relative; display: flex; align-items: center; }
+.desktop-nav .nav-group-toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 13.5px; font-weight: 600;
+  line-height: 1.4; white-space: nowrap; cursor: pointer; transition: color .2s ease, background-color .2s ease;
+}
+.desktop-nav .nav-group-toggle:hover,
+.desktop-nav .nav-group-toggle:focus-visible,
+.desktop-nav .nav-group-toggle[aria-expanded="true"],
+.desktop-nav .nav-group.is-section-active > .nav-group-toggle {
+  color: #1e46ee; background: rgba(42, 85, 255, .085);
+}
+.desktop-nav .nav-group-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.nav-caret {
+  display: inline-block; flex: none; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg); transition: transform .18s ease;
+}
+.nav-group-toggle[aria-expanded="true"] .nav-caret { margin-top: 3px; transform: rotate(225deg); }
+.desktop-nav .nav-dropdown {
+  position: absolute; z-index: 130; top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  display: grid; gap: 2px; min-width: 242px; max-width: min(330px, calc(100vw - 32px)); padding: 8px;
+  border: 1px solid #d9e5f8; border-radius: 18px; background: #fff;
+  box-shadow: 0 26px 58px -22px rgba(5, 23, 64, .42);
+}
+.desktop-nav .nav-dropdown[hidden] { display: none; }
+.desktop-nav .nav-dropdown::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px;
+  transform: translateX(-50%) rotate(45deg); border-top: 1px solid #d9e5f8; border-left: 1px solid #d9e5f8;
+  background: #fff; border-radius: 2px 0 0 0;
+}
+.desktop-nav .nav-dropdown a {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; padding: 11px 13px; border-radius: 11px; background: transparent; color: #1d315b;
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+.desktop-nav .nav-dropdown a:hover,
+.desktop-nav .nav-dropdown a:focus-visible { color: var(--blue); background: var(--blue-soft); outline: none; }
+.desktop-nav .nav-dropdown a.is-active,
+.desktop-nav .nav-dropdown a[aria-current="page"] { color: var(--blue); background: #eaf0ff; }
+.desktop-nav .nav-dropdown a::after { content: "↗"; flex: none; color: #8a9fbe; font-size: 12px; font-weight: 500; }
+.desktop-nav .nav-dropdown a:hover::after,
+.desktop-nav .nav-dropdown a.is-active::after { color: var(--blue); }
+
+/* Mobile accordion */
+.mobile-menu .mobile-nav-links > a,
+.mobile-menu .mobile-nav-links > .mobile-nav-group > .mobile-nav-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 15px;
+  border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer;
+}
+.mobile-menu .mobile-nav-links > a > .mobile-nav-label,
+.mobile-menu .mobile-nav-toggle > .mobile-nav-label { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.mobile-menu .mobile-nav-links > a > .mobile-nav-num,
+.mobile-menu .mobile-nav-toggle .mobile-nav-num { color: var(--muted); font-size: 10.5px; font-weight: 600; }
+.mobile-menu .mobile-nav-links > a:hover { background: #f7faff; }
+.mobile-menu .mobile-nav-links > a:last-child { border-bottom: 0; }
+.mobile-menu .mobile-nav-links > a[aria-current="page"] > .mobile-nav-label { color: var(--blue); }
+.mobile-nav-group { display: grid; }
+.mobile-nav-toggle .mobile-nav-meta { display: inline-flex; align-items: center; gap: 11px; }
+.mobile-nav-toggle .nav-caret { color: #5d769e; }
+.mobile-nav-toggle:hover,
+.mobile-nav-toggle:focus-visible { background: #f7faff; outline: none; }
+.mobile-nav-toggle[aria-expanded="true"] > .mobile-nav-label,
+.mobile-nav-toggle[aria-expanded="true"] .nav-caret,
+.mobile-nav-group.is-section-active > .mobile-nav-toggle > .mobile-nav-label,
+.mobile-nav-group.is-section-active > .mobile-nav-toggle .nav-caret { color: var(--blue); }
+.mobile-nav-toggle[aria-expanded="true"] .nav-caret { margin-top: 3px; transform: rotate(225deg); }
+.mobile-subnav { display: grid; gap: 2px; padding: 4px 0 8px 18px; border-bottom: 1px solid var(--line); }
+.mobile-subnav[hidden] { display: none; }
+.mobile-menu .mobile-nav-links .mobile-subnav a {
+  display: flex; align-items: center; padding: 10px 15px 10px 16px; border: 0; border-left: 2px solid #d8e3f7;
+  border-radius: 0 10px 10px 0; color: #273f69; font-family: var(--font-body); font-size: 13.5px; font-weight: 600;
+  line-height: 1.45; text-decoration: none; transition: color .18s ease, background-color .18s ease;
+}
+.mobile-menu .mobile-nav-links .mobile-subnav a:hover,
+.mobile-menu .mobile-nav-links .mobile-subnav a.is-active,
+.mobile-menu .mobile-nav-links .mobile-subnav a[aria-current="page"] { color: var(--blue); background: var(--blue-soft); }
+
+@media (max-width: 1370px) {
+  .desktop-nav .nav-group-toggle { padding-inline: 7px; }
+}
+@media (max-width: 1240px) {
+  .desktop-nav .nav-group-toggle { padding-inline: 7px; }
 }
