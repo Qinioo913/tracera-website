@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#f3f7ff" name="theme-color"/>
+<title>Design Guides | 4-Layer PCB &amp; Prototyping | TRACERA</title>
+<meta content="A practical guide to choosing a 4-layer PCB and preparing a prototype: stack-up, materials, DFM files and the cost decisions that matter before you build." name="description"/>
+<link href="https://qinioo913.github.io/tracera-website/design-guides/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="TRACERA" property="og:site_name"/>
+<meta content="https://qinioo913.github.io/tracera-website/design-guides/" property="og:url"/>
+<meta content="Design Guides | 4-Layer PCB &amp; Prototyping | TRACERA" property="og:title"/>
+<meta content="A practical guide to choosing a 4-layer PCB and preparing a prototype: stack-up, materials, DFM files and the cost decisions that matter before you build." property="og:description"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Design Guides | 4-Layer PCB &amp; Prototyping | TRACERA" name="twitter:title"/>
+<meta content="A practical guide to choosing a 4-layer PCB and preparing a prototype: stack-up, materials, DFM files and the cost decisions that matter before you build." name="twitter:description"/>
+
+
+
+
+<link href="/tracera-website/assets/images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/tracera-website/assets/css/site.css?v=e3de5e1c65" rel="stylesheet"/>
+<meta content="https://qinioo913.github.io/tracera-website/assets/og-tracera.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="TRACERA PCB fabrication and PCBA assembly" property="og:image:alt"/><meta content="https://qinioo913.github.io/tracera-website/assets/og-tracera.jpg" name="twitter:image"/><script id="structured-data" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://qinioo913.github.io/tracera-website/#organization","name":"TRACERA","alternateName":"TRACERA PCB · PCBA","url":"https://qinioo913.github.io/tracera-website/","description":"Shenzhen-based electronics manufacturing partner offering turnkey PCB fabrication and PCBA assembly, from prototype to volume production.","slogan":"From prototype to production, one step ahead.","address":{"@type":"PostalAddress","addressLocality":"Shenzhen","addressRegion":"Guangdong","addressCountry":"CN"},"areaServed":{"@type":"Place","name":"60+ countries and regions"},"numberOfEmployees":{"@type":"QuantitativeValue","value":600},"knowsAbout":["PCB fabrication","SMT assembly","Through-hole assembly","PCB testing and inspection","Conformal coating","Component sourcing","Box build"],"email":"1336958966@qq.com","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"1336958966@qq.com","availableLanguage":["English","Spanish","Chinese"]}],"logo":{"@type":"ImageObject","url":"https://qinioo913.github.io/tracera-website/assets/images/tracera-logo-512.png","width":512,"height":512},"image":"https://qinioo913.github.io/tracera-website/assets/og-tracera.jpg","sameAs":["https://github.com/Qinioo913/tracera-website"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"PCB & PCBA manufacturing services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"PCB fabrication","serviceType":"PCB fabrication","description":"1–32 layer bare boards, HDI and rigid-flex, heavy copper, ENIG / HASL / OSP finishes.","provider":{"@id":"https://qinioo913.github.io/tracera-website/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SMT assembly","serviceType":"Surface-mount technology (SMT) assembly","description":"Nine SMT lines from NPI to volume, 0201 / 01005 passives to fine-pitch BGA, 3D SPI and 100% AOI.","provider":{"@id":"https://qinioo913.github.io/tracera-website/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Through-hole, coating & box build","serviceType":"Through-hole assembly, conformal coating and box build","description":"Wave and selective soldering, potting, cleaning, cable assembly and final box build.","provider":{"@id":"https://qinioo913.github.io/tracera-website/#organization"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Engineering & sourcing","serviceType":"DFM review and electronic component sourcing","description":"Practical DFM review, BOM sourcing, alternate validation and lifecycle support.","provider":{"@id":"https://qinioo913.github.io/tracera-website/#organization"}}}]}},{"@type":"WebSite","@id":"https://qinioo913.github.io/tracera-website/#website","url":"https://qinioo913.github.io/tracera-website/","name":"TRACERA","inLanguage":["en","es","zh-CN"],"publisher":{"@id":"https://qinioo913.github.io/tracera-website/#organization"}},{"@type":"WebPage","@id":"https://qinioo913.github.io/tracera-website/design-guides/#webpage","url":"https://qinioo913.github.io/tracera-website/design-guides/","name":"Design Guides | 4-Layer PCB & Prototyping | TRACERA","description":"A practical guide to choosing a 4-layer PCB and preparing a prototype: stack-up, materials, DFM files and the cost decisions that matter before you build.","isPartOf":{"@id":"https://qinioo913.github.io/tracera-website/#website"},"about":{"@id":"https://qinioo913.github.io/tracera-website/#organization"},"inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://qinioo913.github.io/tracera-website/design-guides/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://qinioo913.github.io/tracera-website/"},{"@type":"ListItem","position":2,"name":"Design Guides","item":"https://qinioo913.github.io/tracera-website/design-guides/"}]}]}</script></head>
+<body data-page="guides">
+<a class="skip-link" data-i18n="skip" href="#main">Skip to main content</a>
+<svg aria-hidden="true" class="svg-sprite" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="tra-grad" x1="6" x2="42" y1="4" y2="44">
+<stop offset="0" stop-color="#2a55ff"></stop>
+<stop offset=".58" stop-color="#1f6bff"></stop>
+<stop offset="1" stop-color="#0cbfb7"></stop>
+</lineargradient>
+</defs>
+<symbol id="tra-mark" viewbox="0 0 48 48">
+<circle cx="24" cy="24" fill="url(#tra-grad)" r="22"></circle>
+<circle cx="24" cy="24" fill="none" r="19.25" stroke="rgba(255,255,255,.34)" stroke-width="1.2"></circle>
+<path d="M13 16.5H35M24 16.5V33" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"></path>
+<path d="M24 25H32.5L37 20.5" fill="none" stroke="rgba(255,255,255,.58)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path>
+<circle cx="13" cy="16.5" fill="#ffd44a" r="3.1"></circle>
+<circle cx="35" cy="16.5" fill="#ffd44a" r="3.1"></circle>
+<circle cx="24" cy="33" fill="#ffd44a" r="3.1"></circle>
+<circle cx="37" cy="20.5" fill="#ffd44a" r="2"></circle>
+</symbol>
+</svg>
+<header class="site-header" id="siteHeader">
+<div class="container nav-shell">
+<a aria-label="TRACERA home" class="brand" data-i18n-attr="aria-label:brand.home" href="/tracera-website/">
+<svg aria-hidden="true" class="brand-mark" viewbox="0 0 48 48"><use href="#tra-mark"></use></svg>
+<span class="brand-word">TRACERA<small data-i18n="brand.descriptor">PCB · PCBA</small></span>
+</a>
+<nav aria-label="Primary navigation" class="desktop-nav" data-i18n-attr="aria-label:nav.primaryAria"><a data-i18n="nav.home" data-nav="home" href="/tracera-website/">Home</a><a data-i18n="nav.products" data-nav="products" href="/tracera-website/products/">Products</a><a data-i18n="nav.industries" data-nav="industries" href="/tracera-website/industries/">Industries</a><a data-i18n="nav.how" data-nav="how-it-works" href="/tracera-website/how-it-works/">How It Works</a><a data-i18n="nav.shipping" data-nav="shipping" href="/tracera-website/shipping/">Shipping</a><a data-i18n="nav.faq" data-nav="faq" href="/tracera-website/faq/">FAQ</a><a data-i18n="nav.guides" data-nav="guides" href="/tracera-website/design-guides/">Guides</a><a data-i18n="nav.blog" data-nav="blog" href="/tracera-website/blog/">Blog</a><a data-i18n="nav.about" data-nav="about" href="/tracera-website/about/">About</a><a data-i18n="nav.contact" data-nav="contact" href="/tracera-website/contact/">Contact</a><a data-i18n="nav.quote" data-nav="quote" href="/tracera-website/quote/">Quote</a></nav>
+<div class="nav-right">
+<div class="lang-switch lang-switch--header"><select aria-label="Choose language" class="lang-select" data-i18n-attr="aria-label:lang.group" data-lang-select="" value="en"><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="pt">Português</option><option value="fr">Français</option><option value="es">Español</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></div>
+
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="navToggle" type="button">
+<span></span><span></span>
+</button>
+</div>
+</div>
+</header>
+<nav aria-label="Mobile navigation" class="mobile-menu" data-i18n-attr="aria-label:nav.mobileAria" hidden="" id="mobileMenu">
+<div class="lang-switch lang-switch--menu"><select aria-label="Choose language" class="lang-select" data-i18n-attr="aria-label:lang.group" data-lang-select="" value="en"><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="pt">Português</option><option value="fr">Français</option><option value="es">Español</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></div>
+<div class="mobile-nav-links"><a data-nav="home" href="/tracera-website/"><span data-i18n="nav.home">Home</span><span>01</span></a><a data-nav="products" href="/tracera-website/products/"><span data-i18n="nav.products">Products</span><span>02</span></a><a data-nav="industries" href="/tracera-website/industries/"><span data-i18n="nav.industries">Industries</span><span>03</span></a><a data-nav="how-it-works" href="/tracera-website/how-it-works/"><span data-i18n="nav.how">How It Works</span><span>04</span></a><a data-nav="shipping" href="/tracera-website/shipping/"><span data-i18n="nav.shipping">Shipping</span><span>05</span></a><a data-nav="faq" href="/tracera-website/faq/"><span data-i18n="nav.faq">FAQ</span><span>06</span></a><a data-nav="guides" href="/tracera-website/design-guides/"><span data-i18n="nav.guides">Guides</span><span>07</span></a><a data-nav="blog" href="/tracera-website/blog/"><span data-i18n="nav.blog">Blog</span><span>08</span></a><a data-nav="about" href="/tracera-website/about/"><span data-i18n="nav.about">About</span><span>09</span></a><a data-nav="contact" href="/tracera-website/contact/"><span data-i18n="nav.contact">Contact</span><span>10</span></a><a data-nav="quote" href="/tracera-website/quote/"><span data-i18n="nav.quote">Quote</span><span>11</span></a></div>
+
+</nav>
+<main id="main" tabindex="-1">
+
+
+
+
+<article class="info-page article-v1 article-v1--guide">
+<header class="article-v1-hero">
+<div class="container article-v1-shell">
+<nav aria-label="Breadcrumb" class="breadcrumbs"><a data-i18n="nav.home" href="/tracera-website/">Home</a> <span aria-hidden="true">/</span> <span data-i18n="guides.title">Design Guides</span></nav>
+<div class="article-v1-meta"><span class="article-v1-kicker" data-i18n="guides.eyebrow">Practical PCB engineering</span></div>
+<h1 data-i18n="guides.title">Design Guides</h1>
+<p class="article-v1-lede" data-i18n="guides.lede">A practical, no-hype guide to choosing a four-layer board and preparing it for a clean prototype.</p>
+</div>
+</header>
+<div class="article-v1-main">
+<div class="container article-v1-shell article-v1-layout">
+<aside aria-labelledby="guideTocLabel" class="article-v1-toc"><p class="article-v1-toc-label" data-i18n="guides.toc" id="guideTocLabel">In this guide</p><ol>
+<li><a href="#guide-01"><span aria-hidden="true" class="article-v1-toc-no">01</span><span data-i18n="guides.s1.title">When does a four-layer board make sense?</span></a></li>
+<li><a href="#guide-02"><span aria-hidden="true" class="article-v1-toc-no">02</span><span data-i18n="guides.s2.title">Decide what each layer is for before you draw the stack-up.</span></a></li>
+<li><a href="#guide-03"><span aria-hidden="true" class="article-v1-toc-no">03</span><span data-i18n="guides.s3.title">Choose materials for the job, not the shelf.</span></a></li>
+<li><a href="#guide-04"><span aria-hidden="true" class="article-v1-toc-no">04</span><span data-i18n="guides.s4.title">Prepare a prototype package that can actually be built.</span></a></li>
+<li><a href="#guide-05"><span aria-hidden="true" class="article-v1-toc-no">05</span><span data-i18n="guides.s5.title">Protect the schedule with a few deliberate trade-offs.</span></a></li>
+</ol></aside>
+<div class="article-v1-content">
+<div class="article-v1-paper">
+<section class="article-v1-section" id="guide-01"><span aria-hidden="true" class="article-v1-section-no">01</span><h2 data-i18n="guides.s1.title">When does a four-layer board make sense?</h2><p data-i18n="guides.s1.p1">A four-layer PCB is usually the right step when a two-layer board starts trading away signal integrity, routing space or electromagnetic compatibility. Typical reasons include a dedicated 0 V reference plane, finer-pitch components, controlled-impedance nets, multiple power rails or denser routing around a BGA or QFN. If a two-layer design still meets the electrical and mechanical targets with comfortable margins, it can remain the more economical choice. Compare both options on cost, reliability and the next production revision — not only the price of the first batch.</p></section>
+<section class="article-v1-section" id="guide-02"><span aria-hidden="true" class="article-v1-section-no">02</span><h2 data-i18n="guides.s2.title">Decide what each layer is for before you draw the stack-up.</h2><p data-i18n="guides.s2.p1">A common four-layer arrangement is signal–ground–power–signal. Keep a continuous ground reference next to every high-speed signal layer so return currents have a short path. Use a solid power plane or a carefully segmented one; split planes create return-path discontinuities that are easy to miss in the schematic. Check whether your CAD files define layer order, thickness, copper weight and dielectric spacing clearly — these details belong on the stack-up drawing, not only in email.</p></section>
+<section class="article-v1-section" id="guide-03"><span aria-hidden="true" class="article-v1-section-no">03</span><h2 data-i18n="guides.s3.title">Choose materials for the job, not the shelf.</h2><p data-i18n="guides.s3.p1">Material selection should follow the product’s electrical, thermal and environmental needs. Standard FR-4 is a sensible starting point for many industrial and consumer boards. If the board carries controlled-impedance or RF paths, confirm the dielectric constant, loss and fabrication tolerances with the factory before setting trace widths. For high-temperature, vibration or long-life programs, discuss high-Tg laminates, copper weight and surface finish as one system. The finish affects solderability and shelf life: ENIG, HASL and OSP are not interchangeable defaults.</p></section>
+<section class="article-v1-section" id="guide-04"><span aria-hidden="true" class="article-v1-section-no">04</span><h2 data-i18n="guides.s4.title">Prepare a prototype package that can actually be built.</h2><p data-i18n="guides.s4.p1">A useful prototype package contains more than Gerber files. Send the drill file, stack-up, layer count, finished thickness, copper weight, impedance requirements and a clear board outline. For an assembly quote, add the BOM, centroid or pick-and-place file, assembly drawing, target quantity and test plan. Mark every revision consistently and label the production intent — prototype only or a path to repeat production. If a part is missing, say so; a complete picture beats a tidy but incomplete email.</p></section>
+<section class="article-v1-section" id="guide-05"><span aria-hidden="true" class="article-v1-section-no">05</span><h2 data-i18n="guides.s5.title">Protect the schedule with a few deliberate trade-offs.</h2><p data-i18n="guides.s5.p1">The fastest prototype is not always the least expensive route to a product. Limit the number of special processes in the first build, use approved landing patterns and keep generous clearance on non-critical nets. Review DFM feedback before paying for tooling, confirm the component life cycle for long programs, and leave time for electrical or functional testing. TRACERA provides practical DFM feedback within 24 hours and NPI prototypes start from five days, subject to DFM and component availability.</p></section>
+</div>
+<section class="article-v1-cta"><div><h2 data-i18n="guides.cta.title">Have a four-layer design you want to review?</h2><p data-i18n="guides.cta.text">Send your Gerber, stack-up and target quantity. Our team will review the build and tell you what to confirm before quoting.</p></div><a class="btn article-v1-cta-btn" href="/tracera-website/contact/#contact-form"><span data-i18n="guides.cta.button">Send inquiry</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></section>
+</div>
+</div>
+</div>
+</article></main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-top">
+<div class="footer-brand">
+<a aria-label="TRACERA home" class="brand brand--footer" data-i18n-attr="aria-label:brand.home" href="/tracera-website/">
+<svg aria-hidden="true" class="brand-mark" viewbox="0 0 48 48"><use href="#tra-mark"></use></svg>
+<span class="brand-word">TRACERA<small data-i18n="brand.descriptor">PCB · PCBA</small></span>
+</a>
+<span class="brand-tagline" data-i18n="brand.tagline">Every connection counts.</span>
+<p data-i18n="footer.desc">From a single board to global delivery. With a 45,000 m² smart manufacturing base in Shenzhen, TRACERA provides turnkey PCB / PCBA manufacturing for industrial control, telecom &amp; IoT, and consumer electronics &amp; audio customers.</p>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer.capHead">Capabilities</h3>
+<a data-i18n="footer.cap1" href="/tracera-website/products/#product-families">PCB fabrication</a>
+<a data-i18n="footer.cap2" href="/tracera-website/products/#product-families">SMT assembly</a>
+<a data-i18n="footer.cap3" href="/tracera-website/products/#product-families">Through-hole &amp; soldering</a>
+<a data-i18n="footer.cap4" href="/tracera-website/#quality">Test &amp; inspection</a>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer.indHead">Industries</h3>
+<a data-i18n="footer.ind1" href="/tracera-website/industries/industrial-control-pcb/">Industrial control</a>
+<a data-i18n="footer.ind2" href="/tracera-website/industries/telecom-iot-pcb/">Telecom &amp; IoT</a>
+<a data-i18n="footer.ind3" href="/tracera-website/#industries">Consumer &amp; audio</a>
+<a data-i18n="footer.ind4" href="/tracera-website/#industries">More applications</a>
+</div>
+<div class="footer-col">
+<h3 data-i18n="footer.startHead">Start a project</h3>
+<a data-i18n="footer.start1" href="/tracera-website/quote/">Request a quote</a>
+<a data-i18n="footer.start2" href="/tracera-website/#factory">Inside the factory</a>
+<a data-i18n="footer.start3" href="/tracera-website/#process">How we work</a>
+<button data-back-top="" data-i18n="footer.start4" type="button">Back to top</button>
+</div>
+</div>
+<div class="footer-bottom">
+<span data-i18n="footer.rights">© 2026 TRACERA. All rights reserved.</span>
+<div class="footer-meta"><a class="footer-legal-link" data-i18n="nav.industries" href="/tracera-website/industries/">Industries</a><a class="footer-legal-link" data-i18n="footer.how" href="/tracera-website/how-it-works/">How It Works</a><a class="footer-legal-link" data-i18n="footer.faq" href="/tracera-website/faq/">FAQ</a><a class="footer-legal-link" data-i18n="guides.title" href="/tracera-website/design-guides/">Design Guides</a><a class="footer-legal-link" data-i18n="nav.blog" href="/tracera-website/blog/">Blog</a><a class="footer-legal-link" data-i18n="footer.shipping" href="/tracera-website/shipping/">Shipping &amp; Delivery</a><a class="footer-legal-link" data-i18n="footer.quote" href="/tracera-website/quote/">Get a Quote</a><a class="footer-legal-link" data-i18n="footer.resources" href="/tracera-website/resources/">Resources</a><a class="footer-legal-link" data-i18n="footer.privacy" href="/tracera-website/privacy/">Privacy Policy</a><a class="footer-legal-link" data-i18n="footer.terms" href="/tracera-website/terms/">Terms of Use</a>
+<span class="footer-domain">1336958966@qq.com</span>
+<span class="footer-mark" data-i18n="footer.mark">SHENZHEN · FUYONG / SERVING 60+ COUNTRIES &amp; REGIONS</span>
+</div>
+</div>
+</div>
+</footer>
+
+
+<script defer="defer" src="/tracera-website/assets/js/site.js?v=d02bfddaaa"></script></body>
+</html>

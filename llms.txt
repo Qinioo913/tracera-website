@@ -19,6 +19,10 @@
 - [Industries We Serve](https://qinioo913.github.io/tracera-website/industries/): industrial control, factory automation and robotics, telecom and IoT, sensors and wireless devices.
 - [Industrial Control PCB](https://qinioo913.github.io/tracera-website/industries/industrial-control-pcb/): PLC, servo-drive, VFD and gateway boards; heavy copper, high-Tg materials, wide-temperature reliability, assembly and testing.
 - [Telecom & IoT PCB](https://qinioo913.github.io/tracera-website/industries/telecom-iot-pcb/): 5G, optical-module, gateway and sensor-node boards; HDI, controlled impedance, high-density SMT and test.
+- [Design Guides](https://qinioo913.github.io/tracera-website/design-guides/): how to choose a 4-layer PCB, plan materials and stack-up, and prepare a buildable prototype package.
+- [Blog](https://qinioo913.github.io/tracera-website/blog/): PCB engineering notes on prototyping, HDI, rigid-flex and manufacturing.
+- [PCB Prototype Checklist](https://qinioo913.github.io/tracera-website/blog/pcb-prototype-checklist/): files, stack-up, component availability, DFM review and test planning.
+- [HDI vs Rigid-Flex](https://qinioo913.github.io/tracera-website/blog/hdi-vs-rigid-flex/): a practical comparison of density, movement and total product cost.
 - [Shipping & Delivery](https://qinioo913.github.io/tracera-website/shipping/): packaging, production lead time vs transit, freight calculation, EXW/FOB trade terms and shipment tracking.
 - [Resources](https://qinioo913.github.io/tracera-website/resources/): buyer guides for RFQ preparation, PCB fabrication vs PCBA, NPI and supplier audits.
 
