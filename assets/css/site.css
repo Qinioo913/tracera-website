@@ -2304,6 +2304,9 @@ html[lang="ja"] .hero h1 {
   transform: translateX(-50%) rotate(45deg); border-top: 1px solid #d9e5f8; border-left: 1px solid #d9e5f8;
   background: #fff; border-radius: 2px 0 0 0;
 }
+/* The final group sits next to the language switch: open inward from its right edge. */
+.desktop-nav .nav-group:last-child .nav-dropdown { left: auto; right: 0; transform: none; }
+.desktop-nav .nav-group:last-child .nav-dropdown::before { left: auto; right: 30px; transform: rotate(45deg); }
 .desktop-nav .nav-dropdown a {
   position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   width: 100%; padding: 11px 13px; border-radius: 11px; background: transparent; color: #1d315b;
