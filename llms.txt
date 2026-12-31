@@ -14,6 +14,7 @@
 - [About TRACERA](https://qinioo913.github.io/tracera-website/about/): history, 45,000 m² Fuyong campus, 600+ people and quality approach.
 - [Contact](https://qinioo913.github.io/tracera-website/contact/): project inquiry form and email address.
 - [Get a Quote](https://qinioo913.github.io/tracera-website/quote/): one-page quote request for fabrication or assembly — quantity, layers, size, thickness, finish, lead time, Gerber status and email.
+- [Instant PCB Price Calculator](https://qinioo913.github.io/tracera-website/price/): interactive USD reference price and estimated production days from layer count, thickness, board dimensions, quantity and surface finish; forwards the choices to the quote form.
 - [FAQ](https://qinioo913.github.io/tracera-website/faq/): pricing, lead time, prototypes, MOQ, shipping, files and quality checks.
 - [How It Works](https://qinioo913.github.io/tracera-website/how-it-works/): the six steps from inquiry to shipping.
 - [Industries We Serve](https://qinioo913.github.io/tracera-website/industries/): industrial control, factory automation and robotics, telecom and IoT, sensors and wireless devices.

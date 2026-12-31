@@ -1,7 +1,7 @@
 # TRACERA — PCB / PCBA Website
 
 - **Live site:** https://qinioo913.github.io/tracera-website/
-- Routes: `/`, `/products/`, `/about/`, `/contact/`, `/faq/`, `/how-it-works/`, `/shipping/`, `/quote/`, `/industries/`, `/industries/industrial-control-pcb/`, `/industries/telecom-iot-pcb/`, `/design-guides/`, `/blog/`, `/blog/pcb-prototype-checklist/`, `/blog/hdi-vs-rigid-flex/`; plus `/resources/` (four buyer guides), `/privacy/`, `/terms/`, and `/404.html` (custom 404, noindex, not in sitemap).
+- Routes: `/`, `/products/`, `/about/`, `/contact/`, `/faq/`, `/how-it-works/`, `/shipping/`, `/quote/`, `/price/`, `/industries/`, `/industries/industrial-control-pcb/`, `/industries/telecom-iot-pcb/`, `/design-guides/`, `/blog/`, `/blog/pcb-prototype-checklist/`, `/blog/hdi-vs-rigid-flex/`; plus `/resources/` (four buyer guides), `/privacy/`, `/terms/`, and `/404.html` (custom 404, noindex, not in sitemap).
 - Eight UI languages: English, Traditional Chinese, Portuguese, French, Spanish, Korean, German and Japanese, selected from a dropdown and stored as `?lang=zh-Hant|pt|fr|es|ko|de|ja` (English has no query). The canonical and sitemap use the base URLs; no hreflang alternates are published for query-string duplicates.
 - Static multi-page site, no build step required at runtime.
 - Source template: `src/app.js`; build with `python build_site.py` from the workspace root.
